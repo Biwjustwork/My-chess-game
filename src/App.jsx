@@ -11,6 +11,7 @@ import RuleCard from './components/hud/RuleCard';
 import TurnCounter from './components/hud/TurnCounter';
 import GameStatus from './components/hud/GameStatus';
 import RuleDraftModal from './components/overlays/RuleDraftModal';
+import PixelIcon from './components/PixelIcon';
 import { getActiveRulesInfo } from './game/rulesEngine';
 
 /**
@@ -25,7 +26,9 @@ function ChaosChessBoard({ G, ctx, moves, reset }) {
     <div className="app-container">
       {/* Title */}
       <h1 className="app-title">
-        <span>⚔️ </span>CHAOS CHESS
+        <PixelIcon name="swords" size={48} />
+        CHAOS CHESS
+        <PixelIcon name="swords" size={48} />
       </h1>
 
       {/* Game Layout */}

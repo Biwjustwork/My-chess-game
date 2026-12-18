@@ -4,13 +4,14 @@
 
 import { TURNS_PER_RULE_CHANGE } from '../../game/rulesEngine';
 import './HUD.css';
+import PixelIcon from '../PixelIcon';
 
 export default function TurnCounter({ turnCount, turnsUntilNextRule, currentPlayer }) {
   const progress = ((TURNS_PER_RULE_CHANGE - turnsUntilNextRule) / TURNS_PER_RULE_CHANGE) * 100;
   const almostDone = turnsUntilNextRule <= 1;
 
   return (
-    <div className="glass-card turn-counter">
+    <div className="rpg-window turn-counter">
       <div className="turn-label">Turn</div>
       <div className="turn-number">{turnCount}</div>
 
@@ -21,14 +22,9 @@ export default function TurnCounter({ turnCount, turnsUntilNextRule, currentPlay
         />
       </div>
 
-      <div style={{
-        fontSize: '0.8rem',
-        color: almostDone ? 'var(--accent-amber)' : 'var(--text-muted)',
-        marginTop: '0.5rem',
-        fontWeight: almostDone ? 600 : 400,
-      }}>
+      <div className={`next-rule ${almostDone ? 'soon' : ''}`}>
         {almostDone
-          ? '⚡ New rule next turn!'
+          ? <><PixelIcon name="bishop_surge" /> New rule next turn!</>
           : `Next rule in ${turnsUntilNextRule} turn${turnsUntilNextRule !== 1 ? 's' : ''}`
         }
       </div>
