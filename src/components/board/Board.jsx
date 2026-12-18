@@ -6,20 +6,9 @@ import Square from './Square';
 import { getAllValidMoves } from '../../game/ChaosChessEngine';
 import { isValidTeleportation } from '../../game/rulesEngine';
 
-import WQueen from '../../assets/Img-chibi-pieces/w-queen.png';
-import WRook from '../../assets/Img-chibi-pieces/w-rook.png';
-import WBishop from '../../assets/Img-chibi-pieces/w-bishop.png';
-import WKnight from '../../assets/Img-chibi-pieces/w-knight.png';
-import BQueen from '../../assets/Img-chibi-pieces/b-queen.png';
-import BRook from '../../assets/Img-chibi-pieces/b-rook.png';
-import BBishop from '../../assets/Img-chibi-pieces/b-bishop.png';
-import BKnight from '../../assets/Img-chibi-pieces/b-knight.png';
+import PixelIcon from '../PixelIcon';
+import { PIECE_IMAGES, PIECE_NAMES } from './pieceImages';
 import './Board.css';
-
-const PROMOTION_IMAGES = {
-  wq: WQueen, wr: WRook, wb: WBishop, wn: WKnight,
-  bq: BQueen, br: BRook, bb: BBishop, bn: BKnight,
-};
 
 const FILES = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h'];
 const RANKS = ['8', '7', '6', '5', '4', '3', '2', '1'];
@@ -266,10 +255,10 @@ export default function Board({ G, moves, reset }) {
           {/* Game Over / Checkmate Overlay */}
           {G.gameStatus === 'checkmate' && (
             <div className="game-over-overlay">
-              <div className="game-over-dialog">
+              <div className="rpg-window game-over-dialog">
                 <h2>CHECKMATE!</h2>
                 <p>{G.currentPlayer === 'w' ? 'Black' : 'White'} wins the game!</p>
-                <button onClick={() => reset()} className="play-again-btn">
+                <button onClick={() => reset()} className="rpg-btn play-again-btn">
                   Play Again
                 </button>
               </div>
@@ -280,24 +269,24 @@ export default function Board({ G, moves, reset }) {
         {/* Teleport button */}
         {G.rulesEngine?.activeModifiers?.teleportation && (
           <button
-            className={`teleport-btn ${G.rulesEngine?.teleportMode ? 'active' : ''}`}
+            className={`rpg-btn teleport-btn ${G.rulesEngine?.teleportMode ? 'active' : ''}`}
             onClick={() => moves.toggleTeleportMode()}
           >
-            ✨ {G.rulesEngine?.teleportMode ? 'Cancel Teleport' : 'Teleport Mode'}
+            <PixelIcon name="teleportation" /> {G.rulesEngine?.teleportMode ? 'Cancel Teleport' : 'Teleport Mode'}
           </button>
         )}
 
         {/* Pending second move indicator */}
         {G.rulesEngine?.pendingSecondMove && (
-          <div style={{ color: 'var(--accent-amber)', fontWeight: 600, fontSize: '0.9rem', textAlign: 'center' }}>
-            🐴 Knight's Frenzy — Move your Knight again!
+          <div className="frenzy-hint">
+            <PixelIcon name="knights_frenzy" /> Knight's Frenzy — Move your Knight again!
           </div>
         )}
 
         {/* Chaos Escape Hint */}
         {G.gameStatus === 'check' && G.chaosEscapeAvailable && (
           <div className="chaos-escape-hint">
-            <strong>CHECK!</strong> คุณยังมีทางรอดด้วยกฎพิเศษอยู่นะ!
+            <strong>CHECK!</strong> A special rule can still save you!
           </div>
         )}
       </div>
@@ -305,20 +294,21 @@ export default function Board({ G, moves, reset }) {
       {/* Promotion Dialog */}
       {promotionData && (
         <div className="promotion-overlay" onClick={() => setPromotionData(null)}>
-          <div className="promotion-dialog" onClick={(e) => e.stopPropagation()}>
+          <div className="rpg-window promotion-dialog" onClick={(e) => e.stopPropagation()}>
             {['q', 'r', 'b', 'n'].map((p) => (
-              <div
+              <button
+                type="button"
                 key={p}
                 className="promotion-piece"
                 onClick={() => handlePromotion(p)}
               >
                 <img
-                  src={PROMOTION_IMAGES[`${currentColor}${p}`]}
-                  alt={p}
+                  src={PIECE_IMAGES[`${currentColor}${p}`]}
+                  alt={PIECE_NAMES[`${currentColor}${p}`]}
                   style={{ width: '100%', height: '100%', objectFit: 'contain' }}
                   draggable={false}
                 />
-              </div>
+              </button>
             ))}
           </div>
         </div>

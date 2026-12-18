@@ -35,7 +35,7 @@ My-chess-game/
 └── src/
     ├── main.jsx               # React DOM render entry
     ├── App.jsx                # Boardgame.io Client + Layout ประกอบ UI ทั้งหมด
-    ├── index.css              # Global styles (Tailwind CSS v4 + Dark Glassmorphism Theme)
+    ├── index.css              # Global styles (Tailwind CSS v4 + Fantasy RPG Pixel Theme)
     │
     ├── components/            # ─── UI Components ───
     │   ├── board/             # กระดาน 8×8 (Board), ช่องกระดาน (Square), ตัวหมาก (Piece)
@@ -94,7 +94,7 @@ My-chess-game/
 
 ### 🎨 UI/UX
 
-- **Dark Glassmorphism Theme** — ธีมมืดสวยงามด้วย backdrop-blur และ gradient
+- **Fantasy RPG Pixel Theme** — กรอบหน้าต่างแบบ JRPG กระดานหิน และไอคอน pixel-art
 - **Turn Counter + Progress Bar** — แสดงเทิร์นปัจจุบันและนับถอยหลังถึงกฎถัดไป
 - **New Rule Popup** — ป๊อปอัพ dramatic สำหรับเลือกรับกฎใหม่ (RuleDraftModal)
 - **Last Move Highlight** — ไฮไลท์ช่องที่เพิ่งเดินด้วยสีเหลือง

@@ -1,6 +1,7 @@
 import { memo } from 'react';
 import { useDrop } from 'react-dnd';
 import Piece from './Piece';
+import PixelIcon from '../PixelIcon';
 
 /**
  * Individual board square with drop support
@@ -66,16 +67,16 @@ export default memo(function Square({
       aria-label={ariaLabel}
       aria-pressed={isSelected}
       style={{
-        outline: isOver ? '3px solid var(--accent-cyan)' : 'none',
-        outlineOffset: '-3px',
+        outline: isOver ? '4px solid var(--gold)' : undefined,
+        outlineOffset: '-4px',
       }}
     >
       {piece && <Piece piece={piece} square={square} isCurrentPlayerPiece={isCurrentPlayerPiece && !isFrozen && !isExhausted} isSelected={isSelected} hidden={isTeleportAnimTarget} />}
       {isValidMove && !piece && <span className="valid-move-dot" aria-hidden="true" />}
       {hasCapture && <span className="valid-capture-ring" aria-hidden="true" />}
-      {isFrozen && <span className="frozen-overlay" aria-hidden="true">❄️</span>}
-      {isExhausted && <span className="exhausted-overlay" aria-hidden="true">💤</span>}
-      {isBetrayed && <span className="betrayal-overlay" aria-hidden="true">🎭</span>}
+      {isFrozen && <PixelIcon name="freeze" className="square-badge badge-right" />}
+      {isExhausted && <PixelIcon name="sleep" className="square-badge badge-right" />}
+      {isBetrayed && <PixelIcon name="betrayal" className="square-badge badge-left" />}
       {isCapture && <span className={`capture-effect capture-${isCapture}`} aria-hidden="true"></span>}
     </button>
   );

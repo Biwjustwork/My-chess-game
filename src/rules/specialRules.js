@@ -45,7 +45,7 @@ export const specialRules = [
   },
   {
     id: 'betrayal',
-    name: 'Betrayal (การสลับฝั่ง)',
+    name: 'Betrayal',
     description: 'Take control of a random enemy minor piece (Pawn, Knight, or Bishop) for 3 turns. When it expires, it reverts back!',
     type: RULE_TYPES.SPECIAL,
     icon: '🎭',
